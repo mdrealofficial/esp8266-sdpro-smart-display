@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Live Crypto & Stock Financial Ticker for SD PRO Display
-Fetches live Crypto (BTC, ETH, SOL) and Stock (NVDA, AAPL, TSLA) prices
-and renders a 240x240 Dark Cyberpunk Financial Ticker Dashboard!
+Uploads as 'crypto_ticker.jpg' to the Photo Manager (/photo/upload).
 """
 
 import time
@@ -121,7 +120,7 @@ def upload_photo_to_device(img_bytes):
     
     body = bytearray()
     body.extend(f"--{boundary}\r\n".encode())
-    body.extend(f'Content-Disposition: form-data; name="file"; filename="mac_stats.jpg"\r\n'.encode())
+    body.extend(f'Content-Disposition: form-data; name="file"; filename="crypto_ticker.jpg"\r\n'.encode())
     body.extend(f'Content-Type: image/jpeg\r\n\r\n'.encode())
     body.extend(img_bytes)
     body.extend(f"\r\n--{boundary}--\r\n".encode())
@@ -136,10 +135,8 @@ def upload_photo_to_device(img_bytes):
 
 def activate_photo_mode():
     try:
-        req1 = urllib.request.Request(f"{TOGGLE_URL}?name=mac_stats.jpg&state=1")
+        req1 = urllib.request.Request(f"{TOGGLE_URL}?name=crypto_ticker.jpg&state=1")
         urllib.request.urlopen(req1, timeout=2)
-        req2 = urllib.request.Request(f"{CONFIG_URL}?key=theme&value=2")
-        urllib.request.urlopen(req2, timeout=2)
     except Exception:
         pass
 
@@ -162,7 +159,7 @@ def main():
         except Exception as e:
             print(f"[{time.strftime('%H:%M:%S')}] Waiting for network... ({e})")
 
-        time.sleep(15.0) # Refreshes market quotes every 15 seconds
+        time.sleep(15.0)
 
 if __name__ == "__main__":
     main()
